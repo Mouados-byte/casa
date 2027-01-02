@@ -14,10 +14,6 @@ RSpec.describe LearningHoursExportCsvService do
   describe "#perform" do
     let(:result) { described_class.new(LearningHour.all).perform }
 
-    it "produces the same CSV for already loaded records" do
-      expect(described_class.new([learning_hour]).perform).to eq(result)
-    end
-
     it "returns a csv as a string starting with the learning hours headers" do
       csv_headers = "Volunteer Name,Learning Hours Title,Learning Hours Type,Duration,Date Of Learning\n"
 

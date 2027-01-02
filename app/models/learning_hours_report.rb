@@ -2,7 +2,7 @@ class LearningHoursReport
   attr_reader :learning_hours
 
   def initialize(casa_org_id)
-    @learning_hours = LearningHour.includes(:user)
+    @learning_hours = LearningHour.includes(:user, :learning_hour_type)
       .where(user: {casa_org_id: casa_org_id})
       .order(:id)
   end
